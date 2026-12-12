@@ -1,10 +1,7 @@
 @if (tracks.length) {
   <app-section id="musica" appReveal>
     <div class="space-y-8">
-      <div class="space-y-5">
-        <p class="text-xs uppercase tracking-[0.4em] text-clay">Escucha</p>
-        <h2 class="text-4xl font-semibold text-ink md:text-5xl">Música</h2>
-      </div>
+      <app-section-heading eyebrow="Escucha" title="Música" />
 
       <ul class="grid gap-4 sm:grid-cols-2">
         @for (track of tracks; track track.url) {

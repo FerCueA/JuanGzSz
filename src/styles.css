@@ -1,57 +1,6 @@
 /* Global styles and design tokens for the Juan González landing page. */
 @import 'tailwindcss';
-
-/*
- * Design tokens (Tailwind CSS v4 `@theme`).
- * Every token below is exposed both as a CSS custom property and as a Tailwind
- * utility (e.g. `--color-ember` -> `bg-ember`, `text-ember`, `border-ember`).
- * Prefer these tokens over hardcoded hex values. See DESIGN.md.
- */
-@theme {
-  /* Typography */
-  --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Cormorant Garamond', ui-serif, Georgia, serif;
-
-  /* Ink (text) */
-  --color-ink: #2b3742;
-  --color-muted: #556474;
-  --color-steel: #46565f;
-  --color-steel-deep: #38484f;
-
-  /* Accents */
-  --color-ember: #df5a24;
-  --color-ember-strong: #c94f1e;
-  --color-ember-deep: #a83f14;
-  --color-amber: #e49b4a;
-  --color-clay: #7d5e46;
-  --color-mist: #9fb3c8;
-
-  /* Surfaces */
-  --color-paper: #f7f0e2;
-  --color-paper-deep: #f3ead8;
-  --color-paper-soft: #efe6d5;
-  --color-surface: #f5ead7;
-  --color-cream: #f8f1e3;
-  --color-sand: #baa88f;
-  --color-border: #d8cbbb;
-
-  /* Status (reserved for forms, alerts and feedback states) */
-  --color-success: #3f7d5a;
-  --color-warning: #c98a1e;
-  --color-error: #b23b2e;
-  --color-info: #4a6f8a;
-
-  /* Radius */
-  --radius-pill: 9999px;
-
-  /* Shadows */
-  --shadow-ember: 0 12px 24px rgba(217, 77, 28, 0.18);
-  --shadow-ember-sm: 0 8px 20px rgba(217, 77, 28, 0.18);
-  --shadow-poster: 0 24px 50px rgba(83, 66, 47, 0.18);
-
-  /* Motion */
-  --ease-poster: cubic-bezier(0.22, 1, 0.36, 1);
-}
+@import './styles/tokens.css';
 
 @layer base {
   :root {

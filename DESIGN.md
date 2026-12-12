@@ -3,7 +3,8 @@
 Sistema visual de la landing de **Juan González** (jazz / blues, Tenerife).
 Stack: **Angular 21** (standalone, zoneless, SSR) + **Tailwind CSS v4**.
 
-La fuente de verdad de los tokens es `src/styles.css` (bloque `@theme`). Cualquier
+La fuente de verdad de los tokens es `src/styles/tokens.css` (bloque `@theme`, importado
+por `src/styles.css`). Cualquier
 color, tipografía, radio o sombra nueva debe declararse ahí primero y consumirse
 después como utilidad de Tailwind o como `var(--token)`.
 
@@ -30,7 +31,7 @@ después como utilidad de Tailwind o como `var(--token)`.
 
 ## Colors
 
-Todos los tokens viven en `@theme` (`src/styles.css`) y se exponen como utilidades
+Todos los tokens viven en `@theme` (`src/styles/tokens.css`) y se exponen como utilidades
 Tailwind (`bg-*`, `text-*`, `border-*`, `from-*`, `via-*`, …).
 
 | Rol                  | Token                  | Valor     | Utilidad ejemplo            | Uso                                                                     |
@@ -76,13 +77,15 @@ navegación) también deben cumplir AA, no solo el hover.
   la aplican automáticamente desde `@layer base`). `tracking: -0.02em`, `text-wrap: balance`.
 - `--font-sans`: `'Source Sans 3', ui-sans-serif, system-ui, sans-serif` — cuerpo, UI,
   etiquetas y botones (aplicada en `body`).
+- No se cargan familias de fuentes desde una librería; se usan las fuentes declaradas por
+  la página y los fallbacks del sistema.
 
 **Escala y pesos**
 
 | Rol              | Clase(s)                                  | Tamaño                       | Peso                  | Line-height           |
 | ---------------- | ----------------------------------------- | ---------------------------- | --------------------- | --------------------- |
-| H1 (hero)        | `text-5xl md:text-6xl lg:text-7xl`        | 3rem → 4.5rem                | `font-semibold` (600) | `leading-[0.86]`      |
-| H2 (sección)     | `text-4xl md:text-5xl`                    | 2.25rem → 3rem               | `font-semibold` (600) | por defecto           |
+| H1 (hero)        | `text-display-xl`                         | `clamp(3rem, 8vw, 4.5rem)`   | `font-semibold` (600) | `0.86`                |
+| H2 (sección)     | `text-display-lg`                         | `clamp(2.25rem, 5vw, 3rem)`  | `font-semibold` (600) | por defecto           |
 | H3 (artículo)    | `text-2xl`                                | 1.5rem                       | `font-semibold` (600) | por defecto           |
 | Body             | `text-base md:text-lg`                    | 1rem → 1.125rem              | 400                   | `leading-8` (2rem)    |
 | Small / apoyo    | `text-sm`                                 | 0.875rem                     | 400–600               | `leading-7` (1.75rem) |
@@ -131,7 +134,7 @@ Si aparece el mismo arbitrario 2+ veces, conviértelo en token o utilidad.
 
 ## Breakpoints
 
-Se usan los breakpoints por defecto de Tailwind v4:
+Se usan los breakpoints por defecto de Tailwind v4, sin overrides en el proyecto:
 
 | Prefijo | Min-width      | Uso en el proyecto                        |
 | ------- | -------------- | ----------------------------------------- |
@@ -212,6 +215,10 @@ Sigue este sistema:
 - **Input / select / textarea:** fondo `bg-white/75`, borde `border-border`, radio `rounded-sm`,
   padding `px-4 py-3`, texto `text-ink`, placeholder `text-clay`, y en focus
   `focus:border-ember focus:bg-white`.
+- **Select:** usa `app-select` para mantener el popup dentro de la paleta en todos los sistemas.
+  Conserva el patrón de combobox/listbox accesible y la integración con Reactive Forms.
+- **Fecha:** usa `app-date-picker` en vez del calendario nativo del sistema. El valor del
+  formulario se mantiene como `YYYY-MM-DD`; el calendario permite moverse con flechas entre días.
 - **Label:** `text-xs uppercase tracking-[0.25em] text-clay`, asociada con `for`/`id`.
 - **Focus:** el anillo global `:focus-visible` (`outline` `ember`). Nunca `outline: none` sin
   sustituto; el cambio de borde es solo refuerzo para ratón.
@@ -347,11 +354,15 @@ Antes de crear algo nuevo, revisa y reutiliza:
 1. **`appButton`** para cualquier acción. No escribir clases de botón a mano.
 2. **`app-section`** para el contenedor estándar de sección (`max-w-6xl px-6 pb-20`).
 3. **`app-poster-card`** para el póster decorativo del hero.
-4. **`appReveal`** para animar la entrada de una sección.
-5. **Tokens de color/tipografía/sombra/radio** de `src/styles.css` (`@theme`).
-6. **`core/site.ts`** para datos del sitio (navegación, contacto, FAQ y secciones
+4. **`app-select`** para selectores de valor único integrados con Reactive Forms.
+5. **`app-date-picker`** para campos de fecha con calendario personalizado e integrado con Reactive Forms.
+6. **`app-section-heading`** para el eyebrow y título estándar de una sección; admite
+   contenido proyectado para una descripción breve.
+7. **`appReveal`** para animar la entrada de una sección.
+8. **Tokens de color/tipografía/sombra/radio** de `src/styles/tokens.css` (`@theme`).
+9. **`core/site.ts`** para datos del sitio (navegación, contacto, FAQ y secciones
    data-driven). Añade ahí, no en plantillas.
-7. **Eyebrow/label:** `text-xs uppercase tracking-[0.xxem] text-clay`.
+10. **Eyebrow/label:** `text-xs uppercase tracking-[0.xxem] text-clay`.
 
 Si algo se repite 2+ veces, conviértelo en componente o token en lugar de copiarlo.
 
@@ -382,8 +393,9 @@ Si algo se repite 2+ veces, conviértelo en componente o token en lugar de copia
 
 Pendiente y consciente (no bloqueante):
 
-- **Fondos globales sin tokenizar:** los `radial-gradient`/`linear-gradient` de `body` en
-  `styles.css` usan `rgba()` literales y hex sueltos (centralizados, pero no como tokens).
+- **Fondos globales con valores locales:** los `radial-gradient`/`linear-gradient` y la
+  textura de `body` en `styles.css` usan colores/alpha decorativos centralizados allí. No se
+  exponen como utilidades porque no son valores de uso general.
 - **Secciones sin datos:** `Agenda`, `Música` y `Galería` se alimentan de
   `UPCOMING_SHOWS`, `TRACKS` y `GALLERY` en `core/site.ts`; mientras estén vacíos, Agenda
   muestra un estado vacío y Música/Galería no se renderizan.

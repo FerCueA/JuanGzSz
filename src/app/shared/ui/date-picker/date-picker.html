@@ -1,0 +1,98 @@
+<div class="relative">
+  <button
+    #trigger
+    type="button"
+    [id]="controlId()"
+    [attr.aria-labelledby]="controlId() + '-label'"
+    aria-haspopup="dialog"
+    [attr.aria-controls]="controlId() + '-calendar'"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-invalid]="invalid() || null"
+    [attr.aria-describedby]="describedBy()"
+    [disabled]="disabled()"
+    class="flex w-full items-center justify-between gap-4 rounded-sm border border-border bg-white/75 px-4 py-3 text-left text-sm text-ink transition hover:border-sand focus:border-ember focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+    [class.border-error]="invalid()"
+    (click)="toggle()"
+  >
+    <span [class.text-muted]="!value()">{{ displayValue() }}</span>
+    <svg class="h-4 w-4 shrink-0 text-steel" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <rect x="2.5" y="4" width="11" height="9.5" rx="1" stroke="currentColor" />
+      <path d="M5 2.5v3M11 2.5v3M2.5 7h11" stroke="currentColor" stroke-linecap="round" />
+    </svg>
+  </button>
+
+  @if (expanded()) {
+    <div
+      [id]="controlId() + '-calendar'"
+      role="dialog"
+      aria-modal="false"
+      [attr.aria-labelledby]="controlId() + '-month'"
+      class="absolute z-30 mt-2 w-72 border border-border bg-cream p-4 shadow-sm"
+    >
+      <div class="mb-4 flex items-center justify-between gap-2">
+        <button
+          type="button"
+          class="flex h-9 w-9 items-center justify-center rounded-full text-steel transition hover:bg-paper-deep hover:text-ink"
+          aria-label="Mes anterior"
+          (click)="moveMonth(-1)"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <h2 [id]="controlId() + '-month'" class="text-base font-semibold text-ink">
+          {{ monthLabel() }}
+        </h2>
+        <button
+          type="button"
+          class="flex h-9 w-9 items-center justify-center rounded-full text-steel transition hover:bg-paper-deep hover:text-ink"
+          aria-label="Mes siguiente"
+          (click)="moveMonth(1)"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div role="grid" [attr.aria-label]="monthLabel()">
+        <div role="row" class="grid grid-cols-7">
+          @for (weekday of weekdayLabels; track weekday) {
+            <div
+              role="columnheader"
+              class="py-2 text-center text-xs font-semibold uppercase text-clay"
+            >
+              {{ weekday }}
+            </div>
+          }
+        </div>
+
+        @for (week of calendarWeeks(); track $index) {
+          <div role="row" class="grid grid-cols-7">
+            @for (day of week; track $index) {
+              <div role="gridcell" class="flex items-center justify-center py-0.5">
+                @if (day !== null) {
+                  <button
+                    type="button"
+                    [id]="controlId() + '-day-' + dayKey(day)"
+                    [attr.data-date]="dayKey(day)"
+                    [attr.aria-label]="dayLabel(day)"
+                    [attr.aria-current]="isToday(day) ? 'date' : null"
+                    [attr.aria-pressed]="isSelected(day)"
+                    [tabIndex]="isActive(day) ? 0 : -1"
+                    class="flex h-8 w-8 items-center justify-center rounded-full text-sm text-ink transition hover:bg-paper-deep focus-visible:outline-ember"
+                    [class.bg-ember-strong]="isSelected(day)"
+                    [class.font-semibold]="isToday(day)"
+                    [class.text-white]="isSelected(day)"
+                    (click)="selectDay(day)"
+                    (keydown)="onDayKeydown($event, day)"
+                  >
+                    {{ day }}
+                  </button>
+                } @else {
+                  <span aria-hidden="true" class="h-8 w-8"></span>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

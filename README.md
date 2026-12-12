@@ -27,7 +27,7 @@ Landing page construida con **Angular 21** y **Tailwind CSS 4**, pensada para pr
 - 🪄 **Animaciones** de aparición al hacer scroll, respetando `prefers-reduced-motion`.
 - ♿ **Responsive** mobile-first y accesible (foco visible, jerarquía de encabezados, contraste AA).
 - 🧩 **Contenido centralizado** en `src/app/core`, con layout, secciones y UI separados.
-- 🎨 **Design system** con tokens en `src/styles.css` documentado en `DESIGN.md`.
+- 🎨 **Design system** con tokens en `src/styles/tokens.css`, documentado en `DESIGN.md`.
 - ⚡ **SSR** con prerender de la página.
 
 ---
@@ -104,18 +104,21 @@ src/
       ui/               # Base reutilizable
         button/         # Directiva appButton
         section/        # Contenedor de sección
+        section-heading/ # Encabezado reutilizable de sección
         poster-card/    # Póster decorativo
     app.ts              # Composición de la landing
     app.config.ts       # Providers de la aplicación
     app.routes*.ts      # Rutas (vacías) y estrategia de render
-  styles.css            # Tokens del design system (@theme)
+   styles/
+     tokens.css          # Tokens del design system (@theme)
+   styles.css            # Tailwind y estilos globales
   index.html
   main.ts
   main.server.ts
   server.ts
 ```
 
-> 💡 Para cambiar textos o datos de contacto y navegación suele bastar con editar `src/app/core/site.ts` y las plantillas de `sections/`. Los valores visuales viven en `src/styles.css`.
+> 💡 Para cambiar textos o datos de contacto y navegación suele bastar con editar `src/app/core/site.ts` y las plantillas de `sections/`. Los valores visuales viven en `src/styles/tokens.css`.
 
 ---
 
@@ -139,6 +142,8 @@ Proyecto preparado para desplegarse en **Netlify** mediante la configuración in
 
 - [`DESIGN.md`](./DESIGN.md) — sistema de diseño (referencia obligatoria para UI).
 - [`AGENTS.md`](./AGENTS.md) — reglas para agentes de IA.
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — flujo de trabajo y verificaciones.
+- [`CHANGELOG.md`](./CHANGELOG.md) — cambios relevantes por versión.
 
 ---
 

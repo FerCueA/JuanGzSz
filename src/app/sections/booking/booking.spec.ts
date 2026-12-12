@@ -28,4 +28,33 @@ describe('Booking', () => {
     expect(text).toContain('Escribe tu nombre.');
     expect(text).toContain('Elige el tipo de evento.');
   });
+
+  it('should allow choosing an event type with the keyboard', async () => {
+    const combobox = fixture.nativeElement.querySelector('[role="combobox"]') as HTMLButtonElement;
+
+    combobox.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    fixture.detectChanges();
+    combobox.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    combobox.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(combobox.textContent).toContain('Evento privado');
+    expect(combobox.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('should choose a date from the custom calendar', async () => {
+    const dateButton = fixture.nativeElement.querySelector('#booking-date') as HTMLButtonElement;
+    dateButton.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const calendar = fixture.nativeElement.querySelector('[role="dialog"]') as HTMLElement;
+    const firstDate = calendar.querySelector('[data-date]') as HTMLButtonElement;
+    firstDate.click();
+    fixture.detectChanges();
+
+    expect(dateButton.textContent).not.toContain('dd/mm/aaaa');
+    expect(dateButton.getAttribute('aria-expanded')).toBe('false');
+  });
 });

@@ -1,15 +1,11 @@
 <app-section id="contacto" appReveal>
   <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-    <div class="space-y-5">
-      <p class="text-xs uppercase tracking-[0.4em] text-clay">Booking</p>
-      <h2 class="text-4xl font-semibold text-ink md:text-5xl">
-        Lleva este directo a tu sala, evento o proyecto.
-      </h2>
+    <app-section-heading eyebrow="Booking" title="Lleva este directo a tu sala, evento o proyecto.">
       <p class="max-w-md text-base leading-8 text-muted">
         Cuéntame la fecha, el lugar y el tipo de evento. Te contesto con disponibilidad y opciones
         de formato.
       </p>
-    </div>
+    </app-section-heading>
 
     <form class="space-y-5" [formGroup]="form" (ngSubmit)="submit($event)" novalidate>
       <div class="grid gap-5 sm:grid-cols-2">
@@ -33,22 +29,20 @@
         </div>
 
         <div class="space-y-2">
-          <label for="booking-type" class="block text-xs uppercase tracking-[0.25em] text-clay">
+          <label
+            id="booking-type-label"
+            for="booking-type"
+            class="block text-xs uppercase tracking-[0.25em] text-clay"
+          >
             Tipo de evento
           </label>
-          <select
-            id="booking-type"
+          <app-select
+            controlId="booking-type"
             formControlName="eventType"
-            class="w-full rounded-sm border border-border bg-white/75 px-4 py-3 text-sm text-ink transition focus:border-ember focus:bg-white"
-            [class.border-error]="showError('eventType')"
-            [attr.aria-invalid]="showError('eventType') || null"
-            [attr.aria-describedby]="showError('eventType') ? 'booking-type-error' : null"
-          >
-            <option value="" disabled>Selecciona una opción</option>
-            @for (type of eventTypes; track type) {
-              <option [value]="type">{{ type }}</option>
-            }
-          </select>
+            [options]="eventTypes"
+            [invalid]="showError('eventType')"
+            [describedBy]="showError('eventType') ? 'booking-type-error' : null"
+          />
           @if (showError('eventType')) {
             <p id="booking-type-error" class="text-xs text-error">Elige el tipo de evento.</p>
           }
@@ -56,15 +50,14 @@
       </div>
 
       <div class="space-y-2">
-        <label for="booking-date" class="block text-xs uppercase tracking-[0.25em] text-clay">
+        <label
+          id="booking-date-label"
+          for="booking-date"
+          class="block text-xs uppercase tracking-[0.25em] text-clay"
+        >
           Fecha aproximada <span class="text-muted">(opcional)</span>
         </label>
-        <input
-          id="booking-date"
-          type="date"
-          formControlName="date"
-          class="w-full rounded-sm border border-border bg-white/75 px-4 py-3 text-sm text-ink transition focus:border-ember focus:bg-white"
-        />
+        <app-date-picker controlId="booking-date" formControlName="date" />
       </div>
 
       <div class="space-y-2">

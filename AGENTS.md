@@ -10,7 +10,7 @@ en `App` a partir de secciones.
 
 - **Framework:** Angular 21 (standalone components, zoneless, `ChangeDetectionStrategy.OnPush`).
 - **Estilos:** Tailwind CSS v4 vía `@tailwindcss/postcss` (no hay `tailwind.config`; los
-  tokens se definen en `src/styles.css` con `@theme`).
+  tokens se definen en `src/styles/tokens.css` con `@theme`).
 - **SSR:** Angular SSR con App Engine, prerender de la ruta estática (`app.routes.server.ts`)
   y despliegue mediante `@netlify/angular-runtime` (`src/server.ts`).
 - **Tests:** Vitest (`ng test` / `npm test`).
@@ -27,11 +27,13 @@ src/
 │   ├── sections/          # Secciones: hero, about, shows, music, gallery, booking, faq
 │   ├── shared/
 │   │   ├── directives/    # Directivas reutilizables (reveal)
-│   │   └── ui/            # Componentes y directivas base (button, section, poster-card)
+│   │   └── ui/            # Componentes y directivas base (button, select, section…)
 │   ├── app.ts / app.html  # Composición de la landing
 │   ├── app.config.ts      # Providers de la app
 │   └── app.routes*.ts     # Rutas (vacías) y estrategia de render
-├── styles.css             # Tokens de diseño (@theme) + estilos globales
+├── styles/
+│   └── tokens.css         # Tokens de diseño (@theme)
+├── styles.css             # Import de Tailwind y estilos globales/base
 ├── index.html
 └── main.ts / main.server.ts / server.ts
 ```
@@ -43,7 +45,8 @@ src/
 - Chrome de layout (navbar, footer, sidebar) → `src/app/layout/<nombre>/`.
 - Sección de la landing → `src/app/sections/<nombre>/`.
 - Datos/constantes compartidas (incluidas las secciones data-driven) → `src/app/core/site.ts`.
-- Tokens y estilos globales → `src/styles.css` (bloque `@theme`).
+- Tokens visuales → `src/styles/tokens.css` (bloque `@theme`).
+- Estilos globales/base → `src/styles.css`.
 
 Antes de crear un archivo, inspecciona la estructura existente y colócalo en el lugar más
 adecuado. Evita utilidades, componentes, hooks o estilos duplicados. Prefiere componentes
@@ -69,8 +72,13 @@ If an existing component already solves the problem, reuse or extend it instead 
 duplicating it.
 
 Regla práctica: no escribas hexadecimales, `rgba()` ni sombras arbitrarias en plantillas
-o componentes. Añade primero el token en `@theme` (`src/styles.css`) y luego úsalo como
+o componentes. Añade primero el token en `@theme` (`src/styles/tokens.css`) y luego úsalo como
 utilidad de Tailwind.
+
+Para cabeceras estándar usa `app-section-heading` (`eyebrow`, `title` y contenido
+proyectado opcional). Para listas de opciones seleccionables y fechas integradas con formularios,
+reutiliza `app-select` y `app-date-picker`. No extraigas patrones puntuales: crea UI compartida cuando haya
+repetición real y el componente mantenga una única responsabilidad.
 
 ## Commands
 

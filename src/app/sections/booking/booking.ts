@@ -5,6 +5,9 @@ import { whatsappUrl } from '../../core/site';
 import { Reveal } from '../../shared/directives/reveal';
 import { Button } from '../../shared/ui/button/button';
 import { Section } from '../../shared/ui/section/section';
+import { SectionHeading } from '../../shared/ui/section-heading/section-heading';
+import { Select } from '../../shared/ui/select/select';
+import { DatePicker } from '../../shared/ui/date-picker/date-picker';
 
 type BookingFormValue = Partial<{
   name: string;
@@ -17,7 +20,7 @@ const EVENT_TYPES = ['Sala', 'Evento privado', 'Colaboración', 'Otro'] as const
 
 @Component({
   selector: 'app-booking',
-  imports: [ReactiveFormsModule, Button, Section, Reveal],
+  imports: [ReactiveFormsModule, Button, Section, SectionHeading, Select, DatePicker, Reveal],
   templateUrl: './booking.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

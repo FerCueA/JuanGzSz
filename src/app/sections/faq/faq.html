@@ -1,9 +1,6 @@
 <app-section id="faq" appReveal>
   <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-    <div class="space-y-5">
-      <p class="text-xs uppercase tracking-[0.4em] text-clay">Preguntas</p>
-      <h2 class="text-4xl font-semibold text-ink md:text-5xl">Antes de escribir</h2>
-    </div>
+    <app-section-heading eyebrow="Preguntas" title="Antes de escribir" />
 
     <div class="divide-y divide-border border-y border-border">
       @for (item of items; track item.question) {

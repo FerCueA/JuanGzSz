@@ -1,9 +1,6 @@
 <app-section id="directos" appReveal>
   <div class="space-y-8">
-    <div class="space-y-5">
-      <p class="text-xs uppercase tracking-[0.4em] text-clay">Próximos directos</p>
-      <h2 class="text-4xl font-semibold text-ink md:text-5xl">Agenda</h2>
-    </div>
+    <app-section-heading eyebrow="Próximos directos" title="Agenda" />
 
     @if (shows.length) {
       <ul class="divide-y divide-border border-y border-border">

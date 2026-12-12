@@ -29,4 +29,12 @@ describe('App', () => {
     expect(compiled.querySelector('main')).toBeTruthy();
     expect(compiled.querySelector('app-footer')).toBeTruthy();
   });
+
+  it('should reuse the shared heading for content sections', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelectorAll('app-section-heading')).toHaveLength(3);
+  });
 });

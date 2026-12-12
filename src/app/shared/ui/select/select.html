@@ -1,0 +1,63 @@
+<div class="relative">
+  <button
+    type="button"
+    [id]="controlId()"
+    role="combobox"
+    [attr.aria-labelledby]="controlId() + '-label'"
+    aria-haspopup="listbox"
+    [attr.aria-controls]="controlId() + '-listbox'"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-activedescendant]="expanded() ? activeOptionId() : null"
+    [attr.aria-invalid]="invalid() || null"
+    [attr.aria-describedby]="describedBy()"
+    [disabled]="disabled()"
+    class="flex w-full items-center justify-between gap-4 rounded-sm border border-border bg-white/75 px-4 py-3 text-left text-sm text-ink transition hover:border-sand focus:border-ember focus:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+    [class.border-error]="invalid()"
+    (click)="toggle()"
+    (keydown)="onKeydown($event)"
+    (blur)="markTouched()"
+  >
+    <span>{{ value() || placeholder() }}</span>
+    <svg
+      class="h-4 w-4 shrink-0 text-steel transition-transform"
+      [class.rotate-180]="expanded()"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="m4 6 4 4 4-4"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.5"
+      />
+    </svg>
+  </button>
+
+  @if (expanded()) {
+    <div
+      [id]="controlId() + '-listbox'"
+      role="listbox"
+      [attr.aria-labelledby]="controlId() + '-label'"
+      class="absolute z-30 mt-2 max-h-60 w-full overflow-y-auto border border-border bg-cream py-1 shadow-sm"
+    >
+      @for (option of options(); track option; let index = $index) {
+        <div
+          [id]="controlId() + '-option-' + index"
+          role="option"
+          tabindex="-1"
+          [attr.aria-selected]="value() === option"
+          class="cursor-pointer px-4 py-2 text-sm text-ink transition hover:bg-paper-deep"
+          [class.bg-ember-strong]="value() === option"
+          [class.text-white]="value() === option"
+          [class.bg-paper-deep]="activeIndex() === index && value() !== option"
+          (click)="choose(option)"
+          (keydown)="onKeydown($event)"
+        >
+          {{ option }}
+        </div>
+      }
+    </div>
+  }
+</div>
